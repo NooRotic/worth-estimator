@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work value estimator</title>
+  <link rel="stylesheet" href="./src/ui.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Work value estimator</h1>
+      <p class="sub">A rough dollar value of the work you've logged. Everything you type stays
+        in this browser, on this device &mdash; nothing is sent anywhere.</p>
+    </header>
+
+    <section id="provenance">
+      <h2>From</h2>
+      <div class="row">
+        <label>Shifts worked
+          <input type="number" id="p-shifts" min="0" step="1" inputmode="numeric" placeholder="0">
+        </label>
+        <label>Since
+          <input type="text" id="p-since" placeholder="e.g. Sep 3, 2026">
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your totals</h2>
+      <p class="hint">Read these off Runboard &rarr; Me &rarr; All-time totals.</p>
+      <div id="totals"></div>
+    </section>
+
+    <section>
+      <h2>Rates</h2>
+      <p class="hint">Example rates &mdash; replace each with your own. Saved on this device.</p>
+      <div id="rates"></div>
+    </section>
+
+    <section id="results">
+      <h2>Estimate</h2>
+      <div id="output"></div>
+    </section>
+
+    <div class="actions">
+      <button id="copy" type="button">Copy summary</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p id="copy-status" class="hint" aria-live="polite"></p>
+
+    <textarea id="clip" aria-hidden="true" tabindex="-1"></textarea>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
