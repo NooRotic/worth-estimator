@@ -51,3 +51,16 @@ test('summary names the headline dollars and the shared caveat', () => {
   assert.match(s, /\$350\.00/);
   assert.match(s, /not mine alone/i);
 });
+
+test('num clamps non-finite and negative inputs to 0', () => {
+  assert.equal(formatUSD('1e999'), '$0.00'); // Infinity -> 0
+  const r = estimate({ pps: '-5' }, { pps: 7 });
+  assert.equal(r.headline.count, 0);
+  assert.equal(r.headline.dollars, 0);
+});
+
+test('estimate rounds line dollars to whole cents', () => {
+  const r = estimate({ brushBelly: 3 }, { brushBelly: 0.1 });
+  const brush = r.shared.find((s) => s.key === 'brushBelly');
+  assert.equal(brush.dollars, 0.3);
+});

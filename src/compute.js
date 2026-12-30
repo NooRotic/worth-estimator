@@ -27,7 +27,16 @@ export const LINES = [
   { key: 'checkIns', label: 'Check-ins / outs', tier: 3, billable: false },
 ];
 
-const num = (x) => Number(x) || 0;
+// Coerce any input to a safe, non-negative, finite number.
+// A blank, NaN, Infinity (e.g. "1e999"), or negative becomes 0 — a value
+// document should never show "$Infinity" or a negative dollar amount.
+const num = (x) => {
+  const n = Number(x);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+};
+
+// Round money to whole cents so a float like 3 * 0.1 never shows as 0.30000000000000004.
+const cents = (n) => Math.round(n * 100) / 100;
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -53,13 +62,13 @@ export function estimate(totals = {}, rates = {}) {
   const billableFor = (key) => {
     const count = num(totals[key]);
     const rate = num(rates[key]);
-    return { key, label: line(key).label, count, rate, dollars: count * rate };
+    return { key, label: line(key).label, count, rate, dollars: cents(count * rate) };
   };
 
   const headline = billableFor('pps');
 
   const shared = LINES.filter((l) => l.tier === 2).map((l) => billableFor(l.key));
-  const sharedTotal = shared.reduce((sum, s) => sum + s.dollars, 0);
+  const sharedTotal = cents(shared.reduce((sum, s) => sum + s.dollars, 0));
 
   const internal = LINES.filter((l) => l.tier === 3).map((l) => ({
     key: l.key,
